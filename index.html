@@ -121,6 +121,21 @@
     .sh2{font-size:15px;color:#fff;background:var(--blue);padding:6px 10px;border-radius:6px;margin:18px 0 4px}
     .pname{font-size:14px;margin:8px 0 6px}.pname b{color:var(--blue);font-size:17px}
     .procrow .field{min-width:240px}
+    .sbox{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:14px 22px;align-items:start}
+    .scol{display:flex;flex-direction:column;gap:7px;min-width:0}
+    .scol h4{margin:0 0 2px;font-size:13px;color:#8e1b1b;border-bottom:1px solid #f3c4c4;padding-bottom:4px}
+    .scol .field label{font-size:12px;margin-bottom:3px}
+    .scol .field input[type=text],.scol .field input[type=number],.scol .field select{padding:6px 8px}
+    .scol .chk{padding:3px 0}
+    .scol .crow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .scol .crow label{margin:0}
+    .scol .crow input[type=color]{width:56px;height:30px;flex:none}
+    .scol .rrow{display:grid;grid-template-columns:1fr 130px;align-items:center;gap:8px}
+    .scol .rrow label{margin:0}
+    .scol .rrow input{padding:0;border:0}
+    #side .sbox{grid-template-columns:1fr}
+    @media(max-width:1000px){.sbox{grid-template-columns:1fr 1fr}.sbox .scol:first-child{grid-column:1/-1}}
+    @media(max-width:600px){.sbox{grid-template-columns:1fr}}
 </style></head>
 <body>
 <div class="home" id="home">
@@ -146,22 +161,31 @@
 
     <section class="panel" id="generalPanel">
       <h2>2. Thiết lập đồ thị</h2>
-      <div id="settingsBox"><div class="sgrid">
-        <div class="field" style="grid-column:1/-1"><label>Tên đồ thị (hiện trên hình khi xuất PNG/PDF và làm tên file)</label><input id="chartTitle" type="text" maxlength="120" placeholder="VD: Chu trình sấy lạnh – Nhóm 3"></div>
-        <div class="field"><label>Áp suất khí quyển P (kPa)</label><input id="pressure" type="number" value="101.325" min="1" step="0.001"></div>
-        <div class="field"><label>Đơn vị độ chứa hơi</label><select id="humidityUnit"><option value="g">g/kg không khí khô</option><option value="kg">kg/kg không khí khô</option></select></div>
-        <label class="chk"><input type="checkbox" id="stPts" checked> Hiện điểm</label>
-        <label class="chk"><input type="checkbox" id="stVals" checked> Hiện nhãn thông số</label>
-        <label class="chk"><input type="checkbox" id="stIso" checked> Hiện đường đẳng của điểm</label>
-        <label class="chk"><input type="checkbox" id="stProc" checked> Hiện đường chu trình</label>
-        <label class="chk"><input type="checkbox" id="stClose" checked> Khép kín chu trình (cuối → 1)</label>
-        <label class="chk"><input type="checkbox" id="stMinor" checked> Hiện độ chia nhỏ (1 đơn vị)</label>
-        <label class="chk"><input type="checkbox" id="stPh" checked> Hiện đường phân áp suất hơi nước</label>
-        <div class="field"><label>Màu đường chu trình</label><input type="color" id="cProc" value="#2e7d32"></div>
-        <div class="field"><label>Cỡ chấm điểm</label><input type="range" id="rPt" min="2" max="14" step="0.5" value="5.5"></div>
-        <div class="field"><label>Độ dày đường chu trình</label><input type="range" id="rProc" min="1" max="9" step="0.2" value="3.2"></div>
-        <div class="field"><label>Độ dày đường đẳng</label><input type="range" id="rIso" min="0.5" max="6" step="0.1" value="2"></div>
-        <div class="field"><label>Cỡ chữ nhãn thông số</label><input type="range" id="rTxt" min="8" max="22" step="0.5" value="11"></div>
+      <div id="settingsBox"><div class="sbox">
+        <div class="scol">
+          <h4>Dữ liệu &amp; màu sắc</h4>
+          <div class="field"><label>Tên đồ thị (hiện trên hình khi xuất PNG/PDF và làm tên file)</label><input id="chartTitle" type="text" maxlength="120" placeholder="VD: Chu trình sấy lạnh – Nhóm 3"></div>
+          <div class="field"><label>Áp suất khí quyển P (kPa)</label><input id="pressure" type="number" value="101.325" min="1" step="0.001"></div>
+          <div class="field"><label>Đơn vị độ chứa hơi</label><select id="humidityUnit"><option value="g">g/kg không khí khô</option><option value="kg">kg/kg không khí khô</option></select></div>
+          <div class="field crow"><label>Màu đường chu trình</label><input type="color" id="cProc" value="#2e7d32"></div>
+        </div>
+        <div class="scol">
+          <h4>Điều chỉnh đồ thị</h4>
+          <div class="field rrow"><label>Cỡ chấm điểm</label><input type="range" id="rPt" min="2" max="14" step="0.5" value="5.5"></div>
+          <div class="field rrow"><label>Độ dày đường chu trình</label><input type="range" id="rProc" min="1" max="9" step="0.2" value="3.2"></div>
+          <div class="field rrow"><label>Độ dày đường đẳng</label><input type="range" id="rIso" min="0.5" max="6" step="0.1" value="2"></div>
+          <div class="field rrow"><label>Cỡ chữ nhãn thông số</label><input type="range" id="rTxt" min="8" max="22" step="0.5" value="11"></div>
+        </div>
+        <div class="scol">
+          <h4>Hiển thị</h4>
+          <label class="chk"><input type="checkbox" id="stPts" checked> Hiện điểm</label>
+          <label class="chk"><input type="checkbox" id="stVals" checked> Hiện nhãn thông số</label>
+          <label class="chk"><input type="checkbox" id="stIso" checked> Hiện đường đẳng của điểm</label>
+          <label class="chk"><input type="checkbox" id="stProc" checked> Hiện đường chu trình</label>
+          <label class="chk"><input type="checkbox" id="stClose" checked> Khép kín chu trình (cuối → 1)</label>
+          <label class="chk"><input type="checkbox" id="stMinor" checked> Hiện độ chia nhỏ (1 đơn vị)</label>
+          <label class="chk"><input type="checkbox" id="stPh" checked> Hiện đường phân áp suất hơi nước</label>
+        </div>
       </div></div>
     </section>
 
@@ -825,10 +849,22 @@ function tbProcess(){ // khử ẩm / tăng ẩm / gia nhiệt / làm lạnh –
   $('tbHeatBox').classList.toggle('hide',!ft);$('tbProcHint').classList.toggle('hide',mode==='none');
   if(mode==='none')return out;
   const S=i=>(tbRes[i-1]||{}).r,nm0=PROC_NAME[mode];
+  const heatQ=(a,b,fi,ti)=>{ // Nhiệt lượng gia nhiệt q = I_đến − I_từ (âm nghĩa là không khí bị lấy bớt nhiệt)
+    const dj=b.I-a.I,dk=dj/KCAL_TO_KJ,lb=`Nhiệt lượng gia nhiệt q = I<sub>${ti}</sub> − I<sub>${fi}</sub>`;
+    let c=card(lb,nf(dk,3),'kcal/kg kk')+card(lb,nf(dj,3),'kJ/kg kk');
+    let how=`q = I<sub>${ti}</sub> − I<sub>${fi}</sub> = ${nf(b.I/KCAL_TO_KJ,3)} − ${nf(a.I/KCAL_TO_KJ,3)} = ${nf(dk,3)} kcal/kg kk (= ${nf(dj,3)} kJ/kg kk).`;
+    if(dj<0)how+=' Giá trị âm: đoạn này không khí bị lấy bớt nhiệt (tỏa nhiệt), không phải gia nhiệt.';
+    if(Number.isFinite(tbG)){
+      const kW=tbG*dj;
+      c+=card(`Công suất gia nhiệt Q = G·(I<sub>${ti}</sub> − I<sub>${fi}</sub>)`,nf(kW,4),`kW (= ${nf(kW*3600/KCAL_TO_KJ,1)} kcal/h)`);
+      how+=` Q = G·(I<sub>${ti}</sub> − I<sub>${fi}</sub>) = ${nf(tbG,5)} × ${nf(dj,3)} = ${nf(kW,4)} kW = ${nf(kW*3600/KCAL_TO_KJ,2)} kcal/h.`;
+    }else how+=` Nhập diện tích A và vận tốc gió v ở mục "Lưu lượng không khí khô" bên trên để tính Q = G·(I<sub>${ti}</sub> − I<sub>${fi}</sub>).`;
+    return{c,f:row(`Nhiệt lượng gia nhiệt ${fi} → ${ti}:`,`q = ${nf(dk,3)} kcal/kg kk`,how)};
+  };
   if(mode==='dehum'||mode==='hum'){
     const hum=mode==='hum',k=hum?4:2,from=hum?3:1,nm=hum?'tăng ẩm':'khử ẩm';
     const sk=S(k),sf=S(from);
-    out.c+=procHead(nm0);out.f+=procHead(nm0);
+    out.c+=procHead(nm0);
     if(!sk)out.w.push(`Quá trình ${nm}: cần nhập đủ trạng thái ${k} (Vùng ${k}).`);
     else{
       out.c+=`<div class="results">`+card(`Độ ẩm sau ${nm} φ<sub>${k}</sub>`,nf(sk.phi*100,3),`% (trạng thái ${k})`);
@@ -842,13 +878,14 @@ function tbProcess(){ // khử ẩm / tăng ẩm / gia nhiệt / làm lạnh –
         if(hum&&!(sk.d>sf.d))out.w.push('Tăng ẩm cần d₄ > d₃.');
         if(!hum&&!(sk.d<sf.d))out.w.push('Khử ẩm cần d₂ < d₁.');
       }
+      if(sf){const hq=heatQ(sf,sk,from,k);out.c+=hq.c;out.f+=hq.f;}
       out.c+='</div>';
     }
     return out;
   }
   // ----- gia nhiệt / làm lạnh: từ trạng thái hf → đến trạng thái ht -----
   const cool=mode==='cool',hf=+$('tbHeatFrom').value,ht=+$('tbHeatTo').value,a=S(hf),b=S(ht);
-  out.c+=procHead(`${nm0} (trạng thái ${hf} → ${ht})`);out.f+=procHead(`${nm0} (trạng thái ${hf} → ${ht})`);
+  out.c+=procHead(`${nm0} (trạng thái ${hf} → ${ht})`);
   if(hf===ht){out.w.push(`${nm0}: hãy chọn hai trạng thái khác nhau.`);return out;}
   if(!a||!b){out.w.push(`${nm0}: cần nhập đủ trạng thái ${hf} và ${ht}.`);return out;}
   const hi=cool?hf:ht,lo=cool?ht:hf,Ih=cool?a:b,Il=cool?b:a;   // Gia nhiệt: I_đến − I_từ ; Làm lạnh: I_từ − I_đến
@@ -869,8 +906,9 @@ function tbProcess(){ // khử ẩm / tăng ẩm / gia nhiệt / làm lạnh –
     out.c+=card(`${cool?'Công suất lạnh':'Công suất gia nhiệt'} Q = G·(I<sub>${hi}</sub> − I<sub>${lo}</sub>)`,nf(kW,4),`kW (= ${nf(kW*3600/KCAL_TO_KJ,1)} kcal/h)`);
     how+=` Q = G·(I<sub>${hi}</sub> − I<sub>${lo}</sub>) = ${nf(tbG,5)} × ${nf(dj,3)} = ${nf(kW,4)} kW = ${nf(kW*3600/KCAL_TO_KJ,2)} kcal/h.`;
   }else how+=' Nhập diện tích A và vận tốc gió v ở mục "Lưu lượng không khí khô" bên trên để tính Q = G·(I<sub>'+hi+'</sub> − I<sub>'+lo+'</sub>).';
+  if(cool){const hq=heatQ(a,b,hf,ht);out.c+=hq.c;out.f+=row(`${qn} ${hf} → ${ht}:`,`q = ${nf(dk,3)} kcal/kg kk`,how)+hq.f;}
   out.c+='</div>';
-  out.f+=row(`${qn} ${hf} → ${ht}:`,`q = ${nf(dk,3)} kcal/kg kk`,how);
+  if(!cool)out.f+=row(`${qn} ${hf} → ${ht}:`,`q = ${nf(dk,3)} kcal/kg kk`,how);
   if(dj<0)out.w.push(cool?`Làm lạnh: I${ht} > I${hf} nên đoạn này đang gia nhiệt, không phải làm lạnh.`:`Gia nhiệt: I${ht} < I${hf} nên đoạn này đang làm lạnh, không phải gia nhiệt.`);
   if(!cool&&Math.abs(dd)>0.05)out.w.push(`Gia nhiệt thuần túy cần d không đổi (d${hf} = ${nf(a.d*1000,3)}; d${ht} = ${nf(b.d*1000,3)} g/kg kk): hãy kiểm tra lại φ của trạng thái ${ht}.`);
   if(cool&&dd>0.05)out.w.push(`Làm lạnh có d tăng (d${hf} = ${nf(a.d*1000,3)}; d${ht} = ${nf(b.d*1000,3)} g/kg kk): hãy kiểm tra lại hai trạng thái đã chọn.`);
@@ -899,7 +937,8 @@ function tbCalc(){
   catch(e){errs.push(escapeHtml(e.message));}
   try{pr=tbProcess();pr.w.forEach(w=>errs.push(escapeHtml(w)));}
   catch(e){errs.push(escapeHtml(e.message));}
-  cards+=mc+pr.c;form+=mf+pr.f;
+  // "Thông số cơ bản" gồm cả lưu lượng/khối lượng KK khô/nước ngưng; "Thông số quá trình" chỉ chứa đại lượng của quá trình
+  cards+=mc+pr.c+pr.f;form+=mf;
   $('tbError').innerHTML=errs.join('<br>');
   $('tbCards').innerHTML=cards||'<span class="sub">Nhập đủ hai thông số hợp lệ để xem kết quả.</span>';
   $('tbTraDetail').innerHTML=tra;$('tbFormula').innerHTML=form;
